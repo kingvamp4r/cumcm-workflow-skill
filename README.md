@@ -23,6 +23,23 @@ macOS、Linux、Windows Git Bash 或 WSL 可运行：
     git clone --depth 1 --branch v1demo https://github.com/kingvamp4r/cumcm-workflow-skill.git ~/.agents/skills/cumcm-workflow
 ```
 
+## 验证安装
+
+在 Bash 中检查 Skill 说明文件和项目初始化脚本是否齐全。若安装时指定了自定义目录，请先将 `CUMCM_SKILLS_DIR` 设为相同的值。
+
+```bash
+skill_dir="${CUMCM_SKILLS_DIR:-$HOME/.agents/skills}/cumcm-workflow"
+if test -f "$skill_dir/SKILL.md" && test -f "$skill_dir/scripts/init_cumcm_project.py"; then
+  echo "安装文件已就绪"
+else
+  echo "未找到完整的安装文件，请检查目录：$skill_dir"
+fi
+```
+
+安装完成后请重启 Codex，在新对话中输入 `$cumcm-workflow` 即可开始使用。
+
+## 开始项目前
+
 项目开始前必须提供：完整题目、题目声明的全部附件（或明确“无附件”）、工作目录，以及当届竞赛/格式/学校规则。历史题缺少对应年份规则时，产物只能标为练习稿或复核稿，不能声称投稿合规。
 
 ## 产物结构
